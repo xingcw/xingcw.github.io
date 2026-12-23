@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import PropTypes from 'prop-types';
 import ReactMarkdown from 'react-markdown';
 import raw from 'raw.macro';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
@@ -13,6 +14,29 @@ import '../static/css/academic.scss';
 
 const { PUBLIC_URL } = process.env;
 const ME = 'Chunwei Xing';
+const LazyMedia = ({ children, style }) => {
+  const mediaRef = React.useRef(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const node = mediaRef.current;
+    if (!node || !('IntersectionObserver' in window)) {
+      setNear(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setNear(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '400px 0px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return <div ref={mediaRef} className="pub__media" style={style}>{near && children}</div>;
+};
+LazyMedia.propTypes = { children: PropTypes.node.isRequired, style: PropTypes.shape({ backgroundImage: PropTypes.string, backgroundSize: PropTypes.string, backgroundPosition: PropTypes.string }).isRequired };
 
 // ---- Intro comes from the shared about.md ----
 const markdown = raw('../data/about.md');
@@ -141,9 +165,9 @@ const Academic = () => {
           {publications.map((p) => (
             <article className={p.featured ? 'pub pub--featured' : 'pub'} key={p.title}>
               {(p.image || p.preview_video) && (
-                <div className="pub__media" style={{ backgroundImage: p.poster ? `url(${PUBLIC_URL}${p.poster})` : undefined, backgroundSize: 'cover', backgroundPosition: 'top' }}>
+                <LazyMedia style={{ backgroundImage: p.poster ? `url(${PUBLIC_URL}${p.poster})` : undefined, backgroundSize: 'cover', backgroundPosition: 'top' }}>
                   {p.preview_video ? <video src={`${PUBLIC_URL}${p.preview_video}`} autoPlay muted loop playsInline aria-label={p.title} /> : <img src={`${PUBLIC_URL}${p.image}`} alt={p.title} />}
-                </div>
+                </LazyMedia>
               )}
               <div className="pub__body">
                 <p className="pub__title">
