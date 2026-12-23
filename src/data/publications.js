@@ -1,7 +1,23 @@
 // TODO Add a couple lines about each project
 const data = [
   {
+    title: 'Learning on-Policy Learning to Specialize Robot Policies',
+    takeaway: 'Generative on-policy learners iteratively adapt robot policies to unknown domains without rewards.',
+    featured: true,
+    preview_video: '/videos/demo_latest.mp4',
+    video_link: '/videos/demo_latest.mp4',
+    slides_link: '',
+    title_link: 'https://openreview.net/forum?id=504XPhQiFT',
+    code_link: 'https://github.com/jirl-upenn/GOL',
+    author: 'Chunwei Xing, Daniel Gehrig, Vineet Pasumarti, Orestis Konstantaropoulos, Antonio Loquercio',
+    journal: 'ICLR',
+    date: '2027',
+    comments: 'CoRL 2026 Workshop (workshop version): Best Paper Award.',
+  },
+  {
     title: 'Contrastive Learning for Enhancing Robust Scene Transfer in Vision-based Agile Flight.',
+    takeaway: 'Adaptive contrastive visual representations enable zero-shot scene transfer for agile flight.',
+    poster: '/images/projects/agile-flight-poster.png',
     image: '/images/projects/RPG-CL.gif',
     video_link: 'https://www.youtube.com/watch?v=4A4YyPgEWD8',
     slides_link: '',
@@ -14,10 +30,12 @@ const data = [
   },
   {
     title: 'Descriptellation: Deep Learned Constellation Descriptors.',
+    takeaway: 'Graph networks learn descriptors of semantic object constellations for robust global localization.',
     video_link: 'https://www.youtube.com/watch?v=j_28-maRwmo&list=PL05BR7PIAwqAx0VgwNVHPepqPwg433qfx&index=1',
     title_link: 'https://arxiv.org/abs/2203.00567',
     code_link: 'https://github.com/ethz-asl/Descriptellation',
     slides_link: 'https://docs.google.com/presentation/d/15TJfORM8ugRDQLiqKYFq9NjYdliNyy4l9T3FXxn3TvI/edit?usp=sharing',
+    poster: '/images/projects/descriptellation-poster.png',
     image: '/images/projects/PLR.gif',
     author: 'Chunwei Xing, Xinyu Sun, Andrei Cramariuc, Samuel Gull, Jen Jen Chung, Cesar Cadena, Roland Siegwart, Florian Tschopp',
     journal: 'arXiv',

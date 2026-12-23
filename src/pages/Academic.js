@@ -9,7 +9,6 @@ import { faSun } from '@fortawesome/free-solid-svg-icons/faSun';
 
 import publications from '../data/publications';
 import social from '../data/contact';
-import degrees from '../data/resume/degrees';
 import '../static/css/academic.scss';
 
 const { PUBLIC_URL } = process.env;
@@ -25,16 +24,15 @@ const sectionBetween = (start, end) => {
 
 const introMd = sectionBetween('Intro', 'News');
 
-// education, newest first
-const sortedDegrees = [...degrees].sort((a, b) => b.start_year - a.start_year);
-
 // ---- Curated academic news (reverse chronological; edit here) ----
 const newsItems = [
-  { date: 'Aug 2024', text: 'Started the PhD program in ESE at [University of Pennsylvania](https://www.upenn.edu/).' },
-  { date: 'Nov 2023', text: 'Graduated from [ETH Zürich](https://ethz.ch/en.html) with a M.S. in Robotics, Systems and Control.' },
-  { date: 'Oct 2023', text: 'Joined [RPG](https://rpg.ifi.uzh.ch/), University of Zurich, as a Research Assistant.' },
-  { date: 'Jul 2023', text: 'Master thesis at [RPG](https://rpg.ifi.uzh.ch/) received the highest score.' },
-  { date: 'Sep 2020', text: 'Started the M.S. in Robotics, Systems and Control at [ETH Zürich](https://ethz.ch/en.html).' },
+  { date: 'Dec 2026', text: 'A paper was accepted to ICLR 2027.' },
+  { date: 'Nov 2026', text: 'Won Best Paper at the CoRL 2026 Sim-to-Real-to-Field Workshop.' },
+  { date: 'Aug 2024', text: 'Started the PhD program in ESE at University of Pennsylvania.' },
+  { date: 'Nov 2023', text: 'Graduated from ETH Zürich with a M.S. in Robotics, Systems and Control.' },
+  { date: 'Oct 2023', text: 'Joined RPG, University of Zurich, as a Research Assistant.' },
+  { date: 'Jul 2023', text: 'Master thesis at RPG received the highest score.' },
+  { date: 'Sep 2020', text: 'Started the M.S. in Robotics, Systems and Control at ETH Zürich.' },
 ];
 
 // strip <p> wrapping so inline markdown sits on one line
@@ -69,6 +67,7 @@ const getInitialTheme = () => {
 
 const Academic = () => {
   const [theme, setTheme] = useState(getInitialTheme);
+  const [showAllNews, setShowAllNews] = useState(false);
 
   useEffect(() => {
     window.localStorage.setItem('academic-theme', theme);
@@ -108,7 +107,7 @@ const Academic = () => {
                 {s.label}
               </a>
             ))}
-            <a href={`${PUBLIC_URL}/sources/Resume_Chunwei_Xing.pdf`} target="_blank" rel="noreferrer">
+            <a href={`${PUBLIC_URL}/sources/cv_chunwei_xing.pdf`} target="_blank" rel="noreferrer">
               <FontAwesomeIcon icon={faFileLines} />
               CV
             </a>
@@ -123,7 +122,7 @@ const Academic = () => {
           <h2 className="section__title">News</h2>
           <div className="news">
             <ul>
-              {newsItems.map((n) => (
+              {(showAllNews ? newsItems : newsItems.slice(0, 4)).map((n) => (
                 <li key={n.date + n.text.slice(0, 16)}>
                   <span className="news__date">{n.date}</span>
                   <span className="news__text">
@@ -132,6 +131,7 @@ const Academic = () => {
                 </li>
               ))}
             </ul>
+            {newsItems.length > 4 && <button type="button" className="news__toggle" onClick={() => setShowAllNews(!showAllNews)} aria-expanded={showAllNews}>{showAllNews ? 'Show less' : 'Show more'}</button>}
           </div>
         </section>
 
@@ -139,10 +139,10 @@ const Academic = () => {
         <section className="section">
           <h2 className="section__title">Publications</h2>
           {publications.map((p) => (
-            <article className="pub" key={p.title}>
-              {p.image && (
-                <div className="pub__media">
-                  <img src={`${PUBLIC_URL}${p.image}`} alt={p.title} />
+            <article className={p.featured ? 'pub pub--featured' : 'pub'} key={p.title}>
+              {(p.image || p.preview_video) && (
+                <div className="pub__media" style={{ backgroundImage: p.poster ? `url(${PUBLIC_URL}${p.poster})` : undefined, backgroundSize: 'cover', backgroundPosition: 'top' }}>
+                  {p.preview_video ? <video src={`${PUBLIC_URL}${p.preview_video}`} autoPlay muted loop playsInline aria-label={p.title} /> : <img src={`${PUBLIC_URL}${p.image}`} alt={p.title} />}
                 </div>
               )}
               <div className="pub__body">
@@ -151,6 +151,8 @@ const Academic = () => {
                 </p>
                 <p className="pub__authors">{highlightMe(p.author)}</p>
                 <p className="pub__venue">{p.journal} {p.date}</p>
+                {p.comments && <p className="pub__takeaway">{p.comments}</p>}
+                {p.takeaway && <p className="pub__takeaway">{p.takeaway}</p>}
                 <p className="pub__links">
                   {pubLink(p.title_link, 'Paper')}
                   {pubLink(p.video_link, 'Video')}
@@ -161,21 +163,12 @@ const Academic = () => {
             </article>
           ))}
         </section>
-
-        {/* ---------------- Education ---------------- */}
         <section className="section">
-          <h2 className="section__title">Education</h2>
-          {sortedDegrees.map((d) => (
-            <div className="cv-row" key={d.school + d.degree}>
-              <span className="cv-row__when">{d.start_year} – {d.end_year}</span>
-              <span className="cv-row__what">
-                <span className="where">
-                  {d.link ? <a href={d.link}>{d.school}</a> : d.school}
-                </span>
-                <span className="sub"> — {d.degree}</span>
-              </span>
-            </div>
-          ))}
+          <h2 className="section__title">Teaching &amp; Service</h2>
+          <ul className="compact-list">
+            <li>Teaching Assistant, University of Pennsylvania: <a href="https://jirl-upenn.github.io/ESE3990_RL_Fall_26/">ESE 3990</a> (Fall 2026; guest lecture: Meta-Learning) and <a href="https://antonilo.github.io/physical_intelligence_fl25/">ESE 6510</a> (Fall 2025; guest lecture: Generative Models).</li>
+            <li>Reviewer: ICRA 2026, ICRA 2027, CoRL 2026, CoRL 2026 Workshop.</li>
+          </ul>
         </section>
       </main>
     </HelmetProvider>

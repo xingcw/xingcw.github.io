@@ -1,13 +1,15 @@
 
 # Intro
 
-I'm currently a second-year PhD student at [Janus Intelligent Robots Lab (JIRL)](https://jirl-upenn.github.io/), University of Pennsylvania. I am advised by [Prof. Antonio Loquercio](https://antonilo.github.io/).
+I'm currently a third-year PhD student at [Janus Intelligent Robots Lab (JIRL)](https://jirl-upenn.github.io/), University of Pennsylvania. I am advised by [Prof. Antonio Loquercio](https://antonilo.github.io/).
 
-Before joining JIRL, I was a Research Assistant at [RPG](https://rpg.ifi.uzh.ch/). I received my Master's degree in Robotics, Systems and Control at ETH Zürich in 2023. I
-finished my master thesis at [RPG](https://rpg.ifi.uzh.ch/), focusing on the vision-based reinforcement learning 
-for autonomous drone racing. I also worked on semester projects at [RSL](https://rsl.ethz.ch/) and [ASL](https://asl.ethz.ch/).
+My research focuses on rapid adaptation in robot learning, particularly for sim-to-real transfer.
 
-I got my Bachelor's degree in Mechanical Engineering from [Tsinghua University](https://www.tsinghua.edu.cn/en/) in 2020.
+Before joining JIRL, I was a Research Assistant at the Robotics and Perception Group (RPG). I received my Master's degree in Robotics, Systems and Control at ETH Zürich in 2023. I
+finished my master thesis at RPG, focusing on the vision-based reinforcement learning 
+for autonomous drone racing. I also worked on semester projects at the Robotic Systems Lab (RSL) and the Autonomous Systems Lab (ASL).
+
+I got my Bachelor's degree in Mechanical Engineering from Tsinghua University in 2020.
 
 # News
 
@@ -15,12 +17,12 @@ I got my Bachelor's degree in Mechanical Engineering from [Tsinghua University](
 
 - Nov 2023 - Graudated from ETH Zürich with a Master's degree in Robotics, Systems and Control.
 
-- Oct 2023 - Start to work as a Research Assistant at [RPG](https://rpg.ifi.uzh.ch/).
+- Oct 2023 - Start to work as a Research Assistant at RPG.
 
 - Jul 2023 - Final presentation for my master thesis and received the highest score at 
-[RPG](https://rpg.ifi.uzh.ch/). 
+RPG. 
 
-- Dec 2022 - Work on my master thesis project at [RPG](https://rpg.ifi.uzh.ch/). 
+- Dec 2022 - Work on my master thesis project at RPG. 
 
 - May 2022 - Work as a Machine Learning Research Intern in 
 [ABB Research Center](https://global.abb/group/en/technology/corporate-research-centers/switzerland), Baden, Switzerland. 
